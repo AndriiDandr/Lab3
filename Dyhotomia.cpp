@@ -15,9 +15,9 @@ double Dyhotomia_class::Func(double x){
     return 0.1 * pow(x, 2) - 5 * x * log(x) - 1;
 }
 
-void Dyhotomia_class::setVolums(double a, double b){
-    this->a = a;
-    this->b = b;
+void Dyhotomia_class::setVolums(double temp_a, double temp_b){
+    this->a = temp_a;
+    this->b = temp_b;
 }
     
 void Dyhotomia_class::setTolerance(double eps){
@@ -47,7 +47,7 @@ double Dyhotomia_class::Newtonmet(){
         double f_prime = pohidna(x);
         
         if (abs(f_prime) < 1e-12) {
-            cout << "Division by zero" << endl;
+            cout << "Ділення на нуль" << endl;
             return NAN;
         } else {
             dx = f_x / f_prime;

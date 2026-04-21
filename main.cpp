@@ -11,8 +11,8 @@ int main(){
     SetConsoleOutputCP(65001);
 
     Dyhotomia_class dyh;
-    dyh.setVolums(0.1, 10);
-    dyh.setTolerance(1e-6);
+    dyh.setVolums(0.5, 1);
+    dyh.setTolerance(1e-9);
     cout << "Метод дихотомії: " << dyh.Dyhotomia() << endl;
     cout << "Метод Ньютона: " << dyh.Newtonmet() << endl;
     
