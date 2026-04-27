@@ -9,7 +9,7 @@ Dyhotomia_class::~Dyhotomia_class() {}
 
 double Dyhotomia_class::Func(double x){
     if (x <= 0) {
-        cout << "Error: x <= 0 for log" << endl;
+        cout << "Error: x <= 0" << endl;
         return NAN;
     }
     return 0.1 * pow(x, 2) - 5 * x * log(x) - 1;
@@ -32,30 +32,38 @@ double Dyhotomia_class::pohidna(double x){
 }
 
 double Dyhotomia_class::Newtonmet(){
-    if(Func(a) * Func(b) > 0){
-        cout << "Error: no root in interval" << endl;
-        return NAN;
-    }
-
-    double x = b; 
+    double x = 100;
     double dx = eps + 1;
     int max_iter = 1000;
-    int i = 0;
+    int iter = 0;
 
-    while(abs(dx) > eps && i < max_iter){
+    while(abs(dx) > eps){
         double f_x = Func(x);
         double f_prime = pohidna(x);
-        
-        if (abs(f_prime) < 1e-12) {
-            cout << "Ділення на нуль" << endl;
-            return NAN;
-        } else {
-            dx = f_x / f_prime;
-            x -= dx;
-        }
-        i++;
-    }
 
+        if (isnan(f_x) || isnan(f_prime) || abs(f_prime) < 1e-12) {
+            return NAN;
+        }
+
+
+        dx = f_x / f_prime;
+
+
+
+        double new_x = x - dx;
+
+        while (new_x <= 0) {
+            dx /= 2;
+            new_x = x - dx;
+            if (abs(dx) < eps) {
+                return NAN;
+            }
+        }
+
+        x = new_x;
+        iter++;
+    }
+   
     return x;
 }
 
